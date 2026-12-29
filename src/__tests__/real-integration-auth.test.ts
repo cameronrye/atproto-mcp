@@ -241,7 +241,15 @@ describeAuth('Real AT Protocol Integration Tests - Authenticated Mode', () => {
         });
         testPostUri = result.uri;
         testPostCid = result.cid;
-        testResources.posts.push(testPostUri);
+      }
+    });
+
+    // Not tracked in testResources: beforeEach resets that before the first
+    // test runs, so a post created in beforeAll would never be cleaned up.
+    afterAll(async () => {
+      if (config.cleanupEnabled && testPostUri) {
+        const result = await deletePostTool.handler({ uri: testPostUri });
+        expect(result.success).toBe(true);
       }
     });
 
