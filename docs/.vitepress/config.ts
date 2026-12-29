@@ -398,6 +398,14 @@ export default withMermaid(
       define: {
         __VUE_OPTIONS_API__: false,
       },
+      optimizeDeps: {
+        // vitepress-plugin-mermaid asks Vite to pre-bundle mermaid's CommonJS
+        // dependencies (dayjs, cytoscape, ...) by bare name, which pnpm's
+        // node_modules layout cannot resolve from here. They were then served
+        // raw and `docs:dev` rendered a blank page. Pre-bundling mermaid itself
+        // covers them.
+        include: ['mermaid'],
+      },
     },
 
     // Mermaid configuration
