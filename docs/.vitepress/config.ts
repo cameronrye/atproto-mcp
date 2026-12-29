@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress';
 import { withMermaid } from 'vitepress-plugin-mermaid';
+import { version } from '../../package.json';
 
 export default withMermaid(
   defineConfig({
@@ -113,7 +114,7 @@ export default withMermaid(
             price: '0',
             priceCurrency: 'USD',
           },
-          softwareVersion: '0.6.0',
+          softwareVersion: version,
           programmingLanguage: 'TypeScript',
           codeRepository: 'https://github.com/cameronrye/atproto-mcp',
           license: 'https://opensource.org/licenses/MIT',
