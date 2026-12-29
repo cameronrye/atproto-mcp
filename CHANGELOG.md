@@ -9,6 +9,19 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Planned
+
+- OAuth token exchange (the `oauth-client` scaffolding is in place)
+- DM rich text, embeds, and conversation management (mute/accept/leave)
+- Group/community features
+- Custom feed generator integration
+- Multi-account management
+
+## [0.6.3] - 2026-12-28
+
+A maintenance and security release. The tool surface and public API are
+unchanged.
+
 ### Security
 
 - `@modelcontextprotocol/sdk` floored at 1.32.2 (GHSA-6qxp-vccf-f47h,
@@ -17,29 +30,27 @@ and this project adheres to
   `@hono/node-server`. The HTTP transport already caps request bodies at 4 MiB
   and the low-level `Server` validates tool input with our own zod, so no
   `maxToolInputElements` opt-in is needed.
+- `cross-spawn` 7.1.2, pulled in through the MCP SDK, fixes command and argument
+  injection on Windows (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh,
+  GHSA-w3gc-668g-rf8f). The pnpm override only applies inside this repo; if your
+  own lockfile still holds 7.0.x, refresh it.
 - `zod` floored at 4.6.7 (GHSA-mrhx-c7xc-m3w5). The zod 3 copy under
   `@atproto/api` has no fixed release and is waived in `pnpm.auditConfig` — see
-  the note on the CI audit step.
-- The `ajv>fast-uri` override was open-ended (`>=3.1.2`) and had resolved to
-  fast-uri 4.0.0 — outside ajv's `^3` range and on the line every current
-  fast-uri advisory affects. It is now `^3.1.2`; `path-to-regexp`, `glob` and
-  `preact` overrides are likewise capped to their dependents' majors.
+  the note on the CI audit step. `npm audit` still reports it.
 
 ### Changed
 
-- Dependency refresh: latest in-range versions (`@atproto/api` 0.20.44,
-  `typescript-eslint` 8.72.1, `eslint` 10.14.0, `vitest` 4.1.12, `prettier`
-  3.9.10, …) and `@types/node` 26. Pinned actions bumped: `actions/checkout`
-  v7.0.1, `actions/setup-node` v7.1.0, `pnpm/action-setup` v6.1.0,
-  `softprops/action-gh-release` v3.0.3, `codecov/codecov-action` v7.1.1.
-
-### Planned
-
-- OAuth token exchange (the `oauth-client` scaffolding is in place)
-- DM rich text, embeds, and conversation management (mute/accept/leave)
-- Group/community features
-- Custom feed generator integration
-- Multi-account management
+- `@atproto/api` 0.34.2 (from 0.20).
+- The open-ended `>=` pnpm overrides for `fast-uri`, `path-to-regexp`, `glob`,
+  `preact`, `hono` and `rollup` are capped to the majors their dependents
+  declare. A refresh had resolved several of them a major too high.
+- The `test:integration:auth` scripts call `dotenv-cli` by its own bin name,
+  because dotenv 18 now ships a `dotenv` command of its own.
+- Refresh remaining dependencies to their latest in-range versions, plus
+  `@types/node` 26, `chalk` 6 and `dotenv` 18.
+- Bump pinned GitHub Actions, including `actions/checkout` v7.0.1,
+  `actions/setup-node` v7.2.0, `pnpm/action-setup` v6.1.1,
+  `softprops/action-gh-release` v3.0.5 and `codecov/codecov-action` v7.1.1.
 
 ## [0.6.2] - 2026-06-22
 
