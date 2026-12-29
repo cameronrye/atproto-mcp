@@ -133,6 +133,7 @@
   "pnpm": {
     "overrides": {
       "path-to-regexp": "^8.4.0",
+      "cross-spawn": "^7.1.1",
       "ajv>fast-uri": "^3.1.2",
       "@modelcontextprotocol/sdk>ajv": ">=8.18.0",
       "qs": ">=6.16.1",
