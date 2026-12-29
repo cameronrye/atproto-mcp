@@ -207,7 +207,7 @@ describeIntegration('Real AT Protocol Integration Tests - Unauthenticated Mode',
     it(
       'should validate required parameters',
       async () => {
-        await expect(getUserProfileTool.handler({} as any)).rejects.toThrow();
+        await expect(getUserProfileTool.handler({})).rejects.toThrow();
 
         console.log('  ✓ Required parameter validation works');
       },
